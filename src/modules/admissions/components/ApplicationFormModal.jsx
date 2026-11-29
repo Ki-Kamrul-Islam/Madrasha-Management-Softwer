@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CLASS_KEYS, GENDERS, RESIDENCY } from "../../../constants/academic.js";
+import { GENDERS, RESIDENCY } from "../../../constants/academic.js";
+import { useClasses } from "../../../contexts/ClassContext.jsx";
 import { useLanguage } from "../../../contexts/LanguageContext.jsx";
 import { errorMessage } from "../../../utils/AppError.js";
 import Button from "../../../components/ui/Button.jsx";
@@ -21,6 +22,7 @@ export default function ApplicationFormModal({
     onClose,
 }) {
     const { t } = useLanguage();
+    const { classes, classLabel } = useClasses();
     const isEdit = Boolean(application);
     const [formError, setFormError] = useState(null);
     const defaults = applicationDefaults();
@@ -98,7 +100,7 @@ export default function ApplicationFormModal({
                     {select(
                         "appliedClass",
                         t("admissions.appliedClass"),
-                        CLASS_KEYS.map((c) => [c, t(`classNames.${c}`)]),
+                        classes.map((c) => [c.key, classLabel(c.key)]),
                     )}
                     {field("applicationDate", t("admissions.applicationDate"), {
                         type: "date",

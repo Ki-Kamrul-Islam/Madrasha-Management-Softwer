@@ -5,6 +5,7 @@ import {
     GraduationCap,
     LayoutDashboard,
     Presentation,
+    School,
     ShieldCheck,
     Users,
 } from "lucide-react";
@@ -43,6 +44,19 @@ export const NAV_GROUPS = [
                 to: "/admissions",
                 icon: ClipboardList,
                 permission: PERMISSIONS.ADMISSIONS_VIEW,
+                ready: true,
+            },
+        ],
+    },
+    {
+        key: "academics",
+        label: true,
+        items: [
+            {
+                key: "academics",
+                to: "/academics",
+                icon: School,
+                permission: PERMISSIONS.ACADEMICS_VIEW,
                 ready: true,
             },
         ],

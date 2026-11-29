@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CLASS_KEYS, GENDERS, RESIDENCY } from "../../../constants/academic.js";
+import { GENDERS, RESIDENCY } from "../../../constants/academic.js";
 import {
     enumOf,
     optionalText,
@@ -12,7 +12,7 @@ export const applicationSchema = z.object({
     fullName: requiredText(2),
     dob: pastDate,
     gender: enumOf(GENDERS),
-    appliedClass: enumOf(CLASS_KEYS),
+    appliedClass: requiredText(1), // শ্রেণির key; আছে কি না Service যাচাই করে
     applicationDate: pastDate,
     residency: enumOf(RESIDENCY),
     isHifz: z.boolean(),

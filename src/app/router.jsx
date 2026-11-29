@@ -10,6 +10,7 @@ import StudentsPage from "../modules/students/pages/StudentsPage.jsx";
 import StudentFormPage from "../modules/students/pages/StudentFormPage.jsx";
 import StudentProfilePage from "../modules/students/pages/StudentProfilePage.jsx";
 import AdmissionsPage from "../modules/admissions/pages/AdmissionsPage.jsx";
+import AcademicsPage from "../modules/academics/pages/AcademicsPage.jsx";
 import EmployeesPage from "../modules/employees/pages/EmployeesPage.jsx";
 import EmployeeFormPage from "../modules/employees/pages/EmployeeFormPage.jsx";
 import EmployeeProfilePage from "../modules/employees/pages/EmployeeProfilePage.jsx";
@@ -73,6 +74,14 @@ export const router = createBrowserRouter([
                 element: (
                     <ProtectedRoute permission={PERMISSIONS.ADMISSIONS_VIEW}>
                         <AdmissionsPage />
+                    </ProtectedRoute>
+                ),
+            },
+            {
+                path: "academics",
+                element: (
+                    <ProtectedRoute permission={PERMISSIONS.ACADEMICS_VIEW}>
+                        <AcademicsPage />
                     </ProtectedRoute>
                 ),
             },

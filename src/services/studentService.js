@@ -15,6 +15,7 @@ import {
     getApplicationForEnrollment,
     markEnrolled,
 } from "./admissionService.js";
+import { assertActiveClass } from "./classService.js";
 import { assertCan, hasPermission } from "./permissionService.js";
 
 const MEDICAL_FIELDS = ["allergies", "medicalNotes"];
@@ -136,6 +137,7 @@ export async function createStudent(data, actor, { applicationId } = {}) {
             await getApplicationForEnrollment(applicationId, actor)
         :   null;
     const values = parse(data);
+    await assertActiveClass(values.className);
     const photo = data.photo === undefined ? null : validPhoto(data.photo);
     const canMedical = await hasPermission(actor, PERMISSIONS.MEDICAL_VIEW);
     const all = await studentRepository.getAll({ includeArchived: true });
@@ -164,6 +166,7 @@ export async function updateStudent(id, data, actor) {
     await assertCan(actor, PERMISSIONS.STUDENTS_EDIT);
     const target = await requireStudent(id);
     const values = parse(data);
+    await assertActiveClass(values.className);
     const canMedical = await hasPermission(actor, PERMISSIONS.MEDICAL_VIEW);
     assertUnique(
         values,

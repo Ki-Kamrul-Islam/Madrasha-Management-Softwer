@@ -11,12 +11,10 @@ import {
     Search,
     XCircle,
 } from "lucide-react";
-import {
-    APPLICATION_STATUSES,
-    CLASS_KEYS,
-} from "../../../constants/academic.js";
+import { APPLICATION_STATUSES } from "../../../constants/academic.js";
 import { PERMISSIONS } from "../../../constants/permissions.js";
 import { useAuth } from "../../../contexts/AuthContext.jsx";
+import { useClasses } from "../../../contexts/ClassContext.jsx";
 import { useLanguage } from "../../../contexts/LanguageContext.jsx";
 import { useNotify } from "../../../contexts/NotificationContext.jsx";
 import { errorMessage } from "../../../utils/AppError.js";
@@ -46,6 +44,7 @@ export default function AdmissionsPage() {
     const { t, lang } = useLanguage();
     const { can } = useAuth();
     const notify = useNotify();
+    const { classes, classLabel, classOrder } = useClasses();
     const { applications, overview, loading, error, actions } = useAdmissions();
     const canManage = can(PERMISSIONS.ADMISSIONS_MANAGE);
     const canEnroll = canManage && can(PERMISSIONS.STUDENTS_EDIT);
@@ -105,8 +104,8 @@ export default function AdmissionsPage() {
             key: "appliedClass",
             header: t("students.class"),
             sortValue: (a) =>
-                String(CLASS_KEYS.indexOf(a.appliedClass)).padStart(2, "0"),
-            render: (a) => t(`classNames.${a.appliedClass}`),
+                String(classOrder(a.appliedClass)).padStart(3, "0"),
+            render: (a) => classLabel(a.appliedClass),
         },
         {
             key: "testScore",
@@ -238,9 +237,9 @@ export default function AdmissionsPage() {
                             <option value="">
                                 {t("admissions.allClasses")}
                             </option>
-                            {CLASS_KEYS.map((c) => (
-                                <option key={c} value={c}>
-                                    {t(`classNames.${c}`)}
+                            {classes.map((c) => (
+                                <option key={c.key} value={c.key}>
+                                    {classLabel(c.key)}
                                 </option>
                             ))}
                         </Select>

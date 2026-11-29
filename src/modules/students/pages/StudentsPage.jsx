@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Archive, Download, Pencil, Plus } from "lucide-react";
-import { CLASS_KEYS, STUDENT_STATUSES } from "../../../constants/academic.js";
+import { STUDENT_STATUSES } from "../../../constants/academic.js";
 import { PERMISSIONS } from "../../../constants/permissions.js";
 import { useAuth } from "../../../contexts/AuthContext.jsx";
+import { useClasses } from "../../../contexts/ClassContext.jsx";
 import { useLanguage } from "../../../contexts/LanguageContext.jsx";
 import { useNotify } from "../../../contexts/NotificationContext.jsx";
 import { errorMessage } from "../../../utils/AppError.js";
@@ -23,6 +24,7 @@ export default function StudentsPage() {
     const { t } = useLanguage();
     const { can } = useAuth();
     const notify = useNotify();
+    const { classes, classLabel, classOrder } = useClasses();
     const { students, loading, error, archive } = useStudents();
     const canEdit = can(PERMISSIONS.STUDENTS_EDIT);
 
@@ -46,8 +48,8 @@ export default function StudentsPage() {
         [students, classFilter, statusFilter, typeFilter],
     );
 
-    const classLabel = (s) =>
-        `${t(`classNames.${s.className}`)}${s.section ? ` · ${s.section}` : ""}`;
+    const classText = (s) =>
+        `${classLabel(s.className)}${s.section ? ` · ${s.section}` : ""}`;
 
     const exportCsv = () => {
         const columns = [
@@ -55,7 +57,7 @@ export default function StudentsPage() {
             { header: t("students.fullName"), value: (s) => s.fullName },
             {
                 header: t("students.class"),
-                value: (s) => t(`classNames.${s.className}`),
+                value: (s) => classLabel(s.className),
             },
             { header: t("students.section"), value: (s) => s.section },
             { header: t("students.roll"), value: (s) => s.rollNo },
@@ -121,9 +123,10 @@ export default function StudentsPage() {
             key: "className",
             header: t("students.class"),
             sortValue: (s) =>
-                `${String(CLASS_KEYS.indexOf(s.className)).padStart(2, "0")}${s.section ?? ""}`,
-            render: classLabel,
+                `${String(classOrder(s.className)).padStart(3, "0")}${s.section ?? ""}`,
+            render: classText,
         },
+
         {
             key: "rollNo",
             header: t("students.roll"),
@@ -242,9 +245,9 @@ export default function StudentsPage() {
                             className="w-auto"
                         >
                             <option value="">{t("students.allClasses")}</option>
-                            {CLASS_KEYS.map((c) => (
-                                <option key={c} value={c}>
-                                    {t(`classNames.${c}`)}
+                            {classes.map((c) => (
+                                <option key={c.key} value={c.key}>
+                                    {classLabel(c.key)}
                                 </option>
                             ))}
                         </Select>

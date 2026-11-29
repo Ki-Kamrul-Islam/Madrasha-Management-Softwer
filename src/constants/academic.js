@@ -1,4 +1,4 @@
-// Phase 6-এ Class Module তৈরি হলে CLASS_KEYS সেখান থেকে আসবে।
+// ডিফল্ট ক্লাস-তালিকা: শুধু প্রথমবার ক্লাস-তালিকা বসাতে (সিড) ব্যবহার হয়। এরপর ক্লাস আসে "শ্রেণি ও সেশন" পাতা থেকে।
 export const CLASS_KEYS = [
     "play",
     "nursery",
@@ -53,3 +53,5 @@ export const ALLOWED_TRANSITIONS = {
     rejected: ["under_review"],
     enrolled: [],
 };
+
+export const CLASS_GROUPS = ["general", "science", "commerce", "arts", "hifz"];

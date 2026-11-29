@@ -9,12 +9,12 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
     BLOOD_GROUPS,
-    CLASS_KEYS,
     GENDERS,
     RESIDENCY,
 } from "../../../constants/academic.js";
 import { PERMISSIONS } from "../../../constants/permissions.js";
 import { useAuth } from "../../../contexts/AuthContext.jsx";
+import { useClasses } from "../../../contexts/ClassContext.jsx";
 import { useLanguage } from "../../../contexts/LanguageContext.jsx";
 import { useNotify } from "../../../contexts/NotificationContext.jsx";
 import { errorMessage } from "../../../utils/AppError.js";
@@ -39,6 +39,7 @@ function StudentForm({
     cancelTo,
 }) {
     const { t } = useLanguage();
+    const { classes, classLabel, sectionsOf } = useClasses();
     const [formError, setFormError] = useState(null);
     const [photo, setPhoto] = useState(undefined); // undefined = অপরিবর্তিত, null = সরানো, string = নতুন
     const {
@@ -79,6 +80,32 @@ function StudentForm({
             </Select>
         </FormField>
     );
+
+    // শ্রেণিতে শাখা তৈরি করা থাকলে তালিকা থেকে বাছাই, না থাকলে লিখে দেওয়া
+    const sectionField = () => {
+        const names = sectionsOf(watch("className"));
+        if (names.length === 0) return field("section", t("students.section"));
+        const current = watch("section");
+        const options =
+            current && !names.includes(current) ? [...names, current] : names;
+        return (
+            <FormField
+                key="section"
+                id="section"
+                label={t("students.section")}
+                error={errors.section?.message}
+            >
+                <Select id="section" {...register("section")}>
+                    <option value="">{t("students.choose")}</option>
+                    {options.map((n) => (
+                        <option key={n} value={n}>
+                            {n}
+                        </option>
+                    ))}
+                </Select>
+            </FormField>
+        );
+    };
 
     const submit = handleSubmit(async (values) => {
         setFormError(null);
@@ -170,9 +197,9 @@ function StudentForm({
                     {select(
                         "className",
                         t("students.className"),
-                        CLASS_KEYS.map((c) => [c, t(`classNames.${c}`)]),
+                        classes.map((c) => [c.key, classLabel(c.key)]),
                     )}
-                    {field("section", t("students.section"))}
+                    {sectionField()}
                     {field("rollNo", t("students.rollNo"), {
                         inputMode: "numeric",
                     })}

@@ -4,6 +4,7 @@ import { Archive, Pencil } from "lucide-react";
 import { STUDENT_STATUSES } from "../../../constants/academic.js";
 import { PERMISSIONS } from "../../../constants/permissions.js";
 import { useAuth } from "../../../contexts/AuthContext.jsx";
+import { useClasses } from "../../../contexts/ClassContext.jsx";
 import { useLanguage } from "../../../contexts/LanguageContext.jsx";
 import { useNotify } from "../../../contexts/NotificationContext.jsx";
 import { errorMessage } from "../../../utils/AppError.js";
@@ -42,6 +43,7 @@ export default function StudentProfilePage() {
     const { can } = useAuth();
     const notify = useNotify();
     const navigate = useNavigate();
+    const { classLabel } = useClasses();
     const {
         student: s,
         photo,
@@ -91,7 +93,7 @@ export default function StudentProfilePage() {
         }
     };
 
-    const classText = `${t(`classNames.${s.className}`)}${s.section ? ` · ${s.section}` : ""}`;
+    const classText = `${classLabel(s.className)}${s.section ? ` · ${s.section}` : ""}`;
     const tabs = [
         ["profile", t("students.tabProfile")],
         ["documents", t("students.tabDocuments")],
@@ -325,7 +327,7 @@ export default function StudentProfilePage() {
                                         .reverse()
                                         .map((h) => (
                                             <li key={h.changedAt}>
-                                                {t(`classNames.${h.className}`)}
+                                                {classLabel(h.className)}
                                                 {h.section ?
                                                     ` · ${h.section}`
                                                 :   ""}{" "}

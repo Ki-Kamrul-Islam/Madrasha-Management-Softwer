@@ -7,6 +7,7 @@ import { applicationSchema } from "../modules/admissions/schemas/applicationSche
 import { applicationRepository } from "../repositories/applicationRepository.js";
 import { studentRepository } from "../repositories/studentRepository.js";
 import { AppError } from "../utils/AppError.js";
+import { assertActiveClass } from "./classService.js";
 import { assertCan } from "./permissionService.js";
 
 const norm = (v) =>
@@ -131,6 +132,7 @@ export async function getApplicationForEnrollment(id, actor) {
 export async function createApplication(data, actor) {
     await assertCan(actor, PERMISSIONS.ADMISSIONS_MANAGE);
     const values = parse(data);
+    await assertActiveClass(values.appliedClass);
     await assertNoDuplicate(values, null);
     const all = await applicationRepository.getAll({ includeArchived: true });
     const created = await guardStorage(() =>
@@ -154,6 +156,7 @@ export async function updateApplication(id, data, actor) {
     const target = await requireApplication(id);
     requireEditable(target);
     const values = parse(data);
+    await assertActiveClass(values.appliedClass);
     await assertNoDuplicate(values, id);
     return present(
         await guardStorage(() =>

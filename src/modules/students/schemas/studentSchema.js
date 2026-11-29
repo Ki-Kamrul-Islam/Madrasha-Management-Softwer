@@ -1,7 +1,6 @@
 import { z } from "zod";
 import {
     BLOOD_GROUPS,
-    CLASS_KEYS,
     GENDERS,
     RESIDENCY,
 } from "../../../constants/academic.js";
@@ -38,7 +37,7 @@ export const studentSchema = z.object({
     previousSchool: optionalText,
     admissionNo: optionalText,
     rollNo: z.string().trim().regex(/^\d*$/, "validation.number"),
-    className: enumOf(CLASS_KEYS),
+    className: requiredText(1), // শ্রেণির key; আছে কি না Service যাচাই করে
     section: optionalText,
     session: z
         .string()

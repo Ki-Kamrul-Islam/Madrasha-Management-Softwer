@@ -12,6 +12,8 @@ export const PERMISSIONS = {
     EMPLOYEES_VIEW: "employees.view",
     EMPLOYEES_MANAGE: "employees.manage",
     EMPLOYEES_ATTENDANCE: "employees.attendance",
+    ACADEMICS_VIEW: "academics.view",
+    ACADEMICS_MANAGE: "academics.manage",
     ATTENDANCE_ENTRY: "attendance.entry",
     DISCIPLINE_VIEW: "discipline.view",
     DISCIPLINE_CREATE: "discipline.create",

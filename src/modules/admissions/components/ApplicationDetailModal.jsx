@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ALLOWED_TRANSITIONS } from "../../../constants/academic.js";
+import { useClasses } from "../../../contexts/ClassContext.jsx";
 import { useLanguage } from "../../../contexts/LanguageContext.jsx";
 import { useNotify } from "../../../contexts/NotificationContext.jsx";
 import { errorMessage } from "../../../utils/AppError.js";
@@ -35,6 +36,7 @@ export default function ApplicationDetailModal({
 }) {
     const { t, lang } = useLanguage();
     const notify = useNotify();
+    const { classLabel } = useClasses();
     const [note, setNote] = useState("");
     const [score, setScore] = useState(a.testScore ?? "");
     const [busy, setBusy] = useState(false);
@@ -98,7 +100,7 @@ export default function ApplicationDetailModal({
                     />
                     <Item
                         label={t("admissions.appliedClass")}
-                        value={t(`classNames.${a.appliedClass}`)}
+                        value={classLabel(a.appliedClass)}
                     />
                     <Item
                         label={t("admissions.applicationDate")}

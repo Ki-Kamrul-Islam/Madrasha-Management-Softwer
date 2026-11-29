@@ -1,5 +1,7 @@
 import bn from "./bn.js";
 import en from "./en.js";
+import academicsBn from "./modules/academics.bn.js";
+import academicsEn from "./modules/academics.en.js";
 import admissionsBn from "./modules/admissions.bn.js";
 import admissionsEn from "./modules/admissions.en.js";
 import employeesBn from "./modules/employees.bn.js";
@@ -22,8 +24,8 @@ const merge = (base, extra) => {
 const combine = (base, ...extras) => extras.reduce(merge, base);
 
 export const dictionaries = {
-    bn: combine(bn, studentsBn, admissionsBn, employeesBn),
-    en: combine(en, studentsEn, admissionsEn, employeesEn),
+    bn: combine(bn, studentsBn, admissionsBn, employeesBn, academicsBn),
+    en: combine(en, studentsEn, admissionsEn, employeesEn, academicsEn),
 };
 export const supportedLanguages = [
     { code: "bn", short: "বাং" },
